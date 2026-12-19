@@ -1,358 +1,410 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>YouTube.com Clone</title>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~/perfil — TI & Ciberseguridad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090b;
+      --panel: #0d1117;
+      --border: #1e2d24;
+      --green: #00ff66;
+      --green-dim: #1d9a4f;
+      --cyan: #38bdf8;
+      --text: #d1e3d8;
+      --muted: #7a8e82;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <link rel="stylesheet" href="styles/general.css">
-    <link rel="stylesheet" href="styles/header.css">
-    <link rel="stylesheet" href="styles/video.css">
-    <link rel="stylesheet" href="styles/sidebar.css">
-  </head>
-  <body>
-    <header class="header">
-      <div class="left-section">
-        <img class="hamburger-menu" src="icons/hamburger-menu.svg">
-        <img class="youtube-logo" src="icons/youtube-logo.svg">
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Fira Code', 'Consolas', monospace;
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+      background-image: radial-gradient(rgba(0, 255, 102, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .terminal {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 0 30px rgba(0, 255, 102, 0.06);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      background: #090d11;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .content {
+      padding: 28px 26px;
+    }
+
+    .prompt-line {
+      color: var(--green);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-user {
+      color: var(--muted);
+    }
+
+    .prompt-cmd {
+      color: var(--text);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 16px;
+      background: var(--green);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      color: var(--green);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: var(--text);
+      max-width: 72ch;
+      font-size: 0.95rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border: 1px solid var(--green-dim);
+      border-radius: 4px;
+      color: var(--green);
+      background: rgba(0, 255, 102, 0.05);
+    }
+
+    section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      color: var(--cyan);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "$";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #0a0f14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green-dim);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 0.92rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .card li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--green-dim);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: #131c24;
+      color: var(--muted);
+      border: 1px solid #1f2e3a;
+    }
+
+    .status-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-ok {
+      color: var(--green);
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        padding: 20px 16px;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
       </div>
-      <div class="middle-section">
-        <input class="search-bar" type="text" placeholder="Search">
-        <button class="search-button">
-          <img class="search-icon" src="icons/search.svg">
-          <div class="tooltip">Search</div>
-        </button>
-        <!-- Put position absolute inside position relative -->
-        <button class="voice-search-button">
-          <img class="voice-search-icon" src="icons/voice-search-icon.svg">
-          <div class="tooltip">Search with your voice</div>
-        </button>
+      <div>guest@perfil:~/cv — bash</div>
+      <div>UTF-8</div>
+    </div>
+
+    <div class="content">
+      <div class="prompt-line">
+        <span class="prompt-user">root@luisgiron:~$</span>
+        <span class="prompt-cmd" id="typed-cmd"></span><span class="cursor"></span>
       </div>
-      <div class="right-section">
-        <div class="upload-icon-container">
-          <img class="upload-icon" src="icons/upload.svg">
-          <div class="tooltip">Create</div>
+
+      <div class="hero">
+        <h1>Lic. en Informática | TI &amp; Ciberseguridad</h1>
+        <p>
+          Egresado de la <strong>Universidad de Colima</strong>. Me especializo en soporte y
+          administración de infraestructura TI, redes, automatización de procesos y seguridad
+          informática. Actualmente en formación continua y práctica en laboratorios de
+          <strong>ciberseguridad ofensiva y defensiva</strong>.
+        </p>
+        <div class="badge-row">
+          <span class="badge">Redes &amp; VLANs</span>
+          <span class="badge">Linux &amp; Windows Server</span>
+          <span class="badge">Seguridad Web</span>
+          <span class="badge">Automatización</span>
+          <span class="badge">Bases de Datos</span>
         </div>
-        <div class="youtube-apps-icon-container">
-          <img class="youtube-apps-icon" src="icons/youtube-apps.svg">
-          <div class="tooltip">YouTube Apps</div>
-        </div>
-        <div class="notifications-icon-container">
-          <img class="notifications-icon" src="icons/notifications.svg">
-          <div class="notifications-count">3</div>
-          <div class="tooltip">Notifications</div>
-        </div>
-        <img class="current-user-picture" src="channel-pictures/my-channel.jpeg">
       </div>
-    </header>
 
-    <nav class="sidebar">
-      <div class="sidebar-link">
-        <img src="icons/home.svg">
-        <div>Home</div>
-      </div>
-      <div class="sidebar-link">
-        <img src="icons/explore.svg">
-        <div>Explore</div>
-      </div>
-      <div class="sidebar-link">
-        <img src="icons/subscriptions.svg">
-        <div>Subscriptions</div>
-      </div>
-      <div class="sidebar-link">
-        <img src="icons/originals.svg">
-        <div>Originals</div>
-      </div>
-      <div class="sidebar-link">
-        <img src="icons/youtube-music.svg">
-        <div>YouTube Music</div>
-      </div>
-      <div class="sidebar-link">
-        <img src="icons/library.svg">
-        <div>Library</div>
-      </div>
-    </nav>
-
-    <main>
-      <section class="video-grid">
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-1.webp">
-            <div class="video-time">14:20</div>
+      <section>
+        <h2 class="section-title">cat ./en_que_puedo_ayudarte.txt</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>[01] Redes e Infraestructura</h3>
+            <p>Diagnóstico, mantenimiento y optimización de redes locales, switches administrables, cámaras y acceso remoto seguro.</p>
+            <ul>
+              <li>Segmentación de redes y VLANs</li>
+              <li>Respaldos y recuperación de equipos</li>
+              <li>Administración por SSH</li>
+            </ul>
           </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-1.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Talking Tech and AI with Google CEO Sundar Pichai!
-              </p>
-              <p class="video-author">
-                Marques Brownlee
-              </p>
-              <p class="video-stats">
-                3.4M views &#183; 6 months ago
-              </p>
-            </div>
+
+          <div class="card">
+            <h3>[02] Ciberseguridad &amp; Auditoría</h3>
+            <p>Revisión de buenas prácticas, monitoreo de eventos y análisis básico de vulnerabilidades en entornos autorizados.</p>
+            <ul>
+              <li>Hardening de endpoints y servidores</li>
+              <li>Análisis de tráfico y pruebas web</li>
+              <li>Monitoreo con SIEM / Sysmon</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>[03] Automatización &amp; Desarrollo</h3>
+            <p>Creación de scripts y herramientas internas para ahorrar tiempo en tareas repetitivas y manejo de documentos.</p>
+            <ul>
+              <li>Scripts en Python y PowerShell</li>
+              <li>Apps web internas (Flask / Node.js)</li>
+              <li>Consultas SQL y gestión de PDFs</li>
+            </ul>
           </div>
         </div>
+      </section>
 
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-2.webp">
-            <div class="video-time">8:22</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-2.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Try Not To Laugh Challenge #9
-              </p>
-              <p class="video-author">
-                Markiplier
-              </p>
-              <p class="video-stats">
-                19M views &#183; 4 years ago
-              </p>
+      <section>
+        <h2 class="section-title">ls -la ./skills_y_herramientas/</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Sistemas &amp; Redes</h3>
+            <div class="tags">
+              <span class="tag">Linux / Kali</span>
+              <span class="tag">Windows Server</span>
+              <span class="tag">OpenSSH</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Cisco Packet Tracer</span>
+              <span class="tag">Ubiquiti</span>
+              <span class="tag">PowerShell</span>
             </div>
           </div>
-        </div>
 
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-3.webp">
-            <div class="video-time">9:13</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-3.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Crazy Tik Toks Taken Moments Before DISASTER
-              </p>
-              <p class="video-author">
-                SSSniperWolf
-              </p>
-              <p class="video-stats">
-                12M views &#183; 1 year ago
-              </p>
+          <div class="card">
+            <h3>Ciberseguridad (Labs)</h3>
+            <div class="tags">
+              <span class="tag">Burp Suite</span>
+              <span class="tag">Nmap</span>
+              <span class="tag">Wazuh</span>
+              <span class="tag">Sysmon</span>
+              <span class="tag">OpenSSL</span>
+              <span class="tag">PortSwigger Academy</span>
+              <span class="tag">Hack The Box</span>
+              <span class="tag">OverTheWire</span>
             </div>
           </div>
-        </div>
 
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-4.webp">
-            <div class="video-time">22:09</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-4.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                The Simplest Math Problem No One Can Solve - Collatz Conjecture
-              </p>
-              <p class="video-author">
-                Veritasium
-              </p>
-              <p class="video-stats">
-                18M views &#183; 4 months ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-5.webp">
-            <div class="video-time">11:17</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-5.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Kadane's Algorithm to Maximum Sum Subarray Problem
-              </p>
-              <p class="video-author">
-                CS Dojo
-              </p>
-              <p class="video-stats">
-                519K views &#183; 5 years ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-6.webp">
-            <div class="video-time">19:59</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-6.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Anything You Can Fit In The Circle I’ll Pay For
-              </p>
-              <p class="video-author">
-                MrBeast
-              </p>
-              <p class="video-stats">
-                141M views &#183; 1 year ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-7.webp">
-            <div class="video-time">10:13</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-7.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Why Planes Don't Fly Over Tibet
-              </p>
-              <p class="video-author">
-                RealLifeLore
-              </p>
-              <p class="video-stats">
-                6.6M views &#183; 1 year ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-8.webp">
-            <div class="video-time">7:12</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-8.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Inside The World's Biggest Passenger Plane
-              </p>
-              <p class="video-author">
-                Tech Vision
-              </p>
-              <p class="video-stats">
-                3.7M views &#183; 10 months ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-9.webp">
-            <div class="video-time">13:17</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-9.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                The SECRET to Super Human STRENGTH
-              </p>
-              <p class="video-author">
-                ThenX
-              </p>
-              <p class="video-stats">
-                20M views &#183; 3 years ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-10.webp">
-            <div class="video-time">7:53</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-10.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                How The World's Largest Cruise Ship Makes 30,000 Meals Every Day
-              </p>
-              <p class="video-author">
-                Business Insider
-              </p>
-              <p class="video-stats">
-                14M views &#183; 1 year ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-11.webp">
-            <div class="video-time">4:10</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-11.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                Dubai's Crazy Underwater Train and Other Things #Only in Dubai
-              </p>
-              <p class="video-author">
-                Destination Tips
-              </p>
-              <p class="video-stats">
-                3M views &#183; 1 year ago
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-preview">
-          <div class="thumbnail-row">
-            <img class="thumbnail" src="thumbnails/thumbnail-12.webp">
-            <div class="video-time">4:51</div>
-          </div>
-          <div class="video-info-grid">
-            <div class="channel-picture">
-              <img class="profile-picture" src="channel-pictures/channel-12.jpeg">
-            </div>
-            <div class="video-info">
-              <p class="video-title">
-                What would happen if you didn’t drink water? - Mia Nacamulli
-              </p>
-              <p class="video-author">
-                TED-Ed
-              </p>
-              <p class="video-stats">
-                12M views &#183; 5 years ago
-              </p>
+          <div class="card">
+            <h3>Código &amp; Datos</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">HTML / CSS / JS</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">Firebird</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Git &amp; GitHub</span>
             </div>
           </div>
         </div>
       </section>
-    </main>
-  </body>
+
+      <section>
+        <h2 class="section-title">cat ./formacion.log</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Licenciatura en Informática</strong> — Universidad de Colima (Egresado).</li>
+            <li><strong>Formación continua en Ciberseguridad</strong> — Práctica constante en laboratorios de seguridad web, Linux y análisis de redes.</li>
+            <li><strong>Experiencia operativa en TI</strong> — Soporte técnico, mantenimiento de servidores, respaldo de bases de datos y automatización de flujos de trabajo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="status-line">
+        <div>Estado: <span class="status-ok">● Disponible para proyectos y colaboración</span></div>
+        <div>Contacto: <a href="mailto:gironluis604@gmail.com">gironluis604@gmail.com</a> | <a href="https://github.com/gironluis" target="_blank" rel="noopener">github.com/gironluis</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cmd = "whoami --skills --verbose";
+    const target = document.getElementById("typed-cmd");
+    let i = 0;
+
+    function typeWriter() {
+      if (i < cmd.length) {
+        target.textContent += cmd.charAt(i);
+        i++;
+        setTimeout(typeWriter, 65);
+      }
+    }
+
+    typeWriter();
+  </script>
+</body>
 </html>
